@@ -192,6 +192,8 @@ class element extends \tool_certificate\element {
     protected function get_preview_values(\stdClass $user): array {
         $values = $this->get_user_values($user);
         $handler = issue_handler::create();
+        // Fields like coursefullname are only registered on demand (mod_coursecertificate callback).
+        $handler->create_custom_fields_if_not_exist();
         foreach ($handler->get_fields() as $field) {
             $value = $field->get_configdata_property('previewvalue');
             $values[strtolower($field->get('shortname'))] = s((string)($value ?: $field->get_formatted_name()));
